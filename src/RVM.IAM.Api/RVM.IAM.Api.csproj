@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<ItemGroup>
+		<ProjectReference Include="..\RVM.IAM.Infrastructure\RVM.IAM.Infrastructure.csproj" />
+		<ProjectReference Include="..\RVM.IAM.Domain\RVM.IAM.Domain.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.4"/>
+	</ItemGroup>
+
+</Project>

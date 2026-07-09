@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RVM.IAM.Api/RVM.IAM.Api.csproj" />
+    <Project Path="src/RVM.IAM.Domain/RVM.IAM.Domain.csproj" />
+    <Project Path="src/RVM.IAM.Infrastructure/RVM.IAM.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RVM.IAM.Api.IntegrationTests/RVM.IAM.Api.IntegrationTests.csproj" />
+    <Project Path="tests/RVM.IAM.Domain.Tests/RVM.IAM.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
