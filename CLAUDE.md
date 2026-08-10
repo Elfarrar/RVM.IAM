@@ -1,32 +1,59 @@
 # CLAUDE.md — Manual de Operação do Projeto Sentinel IAM
 
+> **Regras do ecossistema — stack base, VPS, segredos, numeração e fluxo — estão na skill
+> `padrao-rvm`.** Aqui fica o que é do IAM.
+>
 > Este arquivo é lido pela instância CLI (Claude Code) no início de TODA sessão.
 > Ele define como trabalhar, como avaliar e como encerrar sessões. Siga-o rigorosamente.
+
+## ⚠️ Antes de codar: a pergunta que não foi respondida
+
+O **ADR-007 descomissionou o RVM.AUTH** e todos os apps do ecossistema passaram a usar **Identity
+in-app** (OpenIddict embutido) — foi isso que destravou o on-premise do GestorDeObras e eliminou a
+dependência externa de auth. **Nenhum produto RVM consome este serviço hoje, e nenhum está previsto
+para consumir.**
+
+Ou seja: o IAM não é mais infraestrutura do ecossistema — é um **produto de portfólio** que precisa
+justificar-se sozinho. Antes de investir sessão aqui, confirmar com o Rafael para que ele existe.
+Está aberto desde 02/08/2026 (`C:\IA\Projetos\CLAUDE.md § Em decisão ou parados`).
+
+## Estado real (conferido em 10/08/2026)
+
+- **Há código**: 5 projetos (`RVM.IAM.Api`, `.Domain`, `.Infrastructure` + 2 de teste). O
+  `Projetos/CLAUDE.md` ainda diz "só documentação, zero código" — **desatualizado**.
+- `STATE.md` diz "Sessão 01 não iniciada / Build n/a" — também não bate com o código existente.
+  **Ao retomar, a primeira tarefa é reconciliar `STATE.md` com o repositório.**
+- Último commit: 02/08/2026. Sem ambientes provisionados, sem deploy, só `ci.yml`.
+- **Prefixo de task: `IAM-`**, branch `iam-NNN`. Segredos: `ACESSOS-E-SENHAS.md` global (não há
+  `docs/ACESSOS.md` neste repo).
 
 ## O que é este projeto
 
 SaaS de IAM (Identity and Access Management) multi-tenant para portfólio.
 Cada empresa (tenant) tem um admin que gerencia usuários, roles, permissões e segurança.
 
-- **Backend:** ASP.NET Core (.NET 8+), ASP.NET Core Identity customizado para multi-tenancy
-- **Frontend:** React + TypeScript + Vite
+- **Backend:** ASP.NET Core **.NET 10** (conferido em `Directory.Build.props`), ASP.NET Core Identity
+  customizado para multi-tenancy
+- **Frontend:** React + TypeScript + Vite — ⚠️ **planejado, não existe** (não há `package.json` no
+  repo). Diverge do padrão Blazor do ecossistema; confirmar antes de começar.
 - **Arquitetura:** Vertical Slices na camada de aplicação + Domínio rico compartilhado
 - **Banco:** PostgreSQL, EF Core, isolamento por `TenantId` com Global Query Filters
 
-Detalhes em `docs/01-VISAO.md` e `docs/02-ARQUITETURA.md`.
+Detalhes em `01-VISAO.md` e `02-ARQUITETURA.md` — ⚠️ **na raiz do repositório, não em `docs/`**
+(`docs/` contém apenas o Vault).
 
 ## Fluxo de trabalho por sessão
 
 ### 1. Início da sessão
-1. Leia `docs/STATE.md` para saber onde o projeto parou.
-2. Leia o guia da sessão atual em `docs/sessions/SESSAO-XX.md`.
+1. Leia `STATE.md` para saber onde o projeto parou.
+2. Leia o guia da sessão atual em `GUIA-SESSAO-NN.md` (na raiz).
 3. Confirme com o usuário o escopo antes de codar. Se o guia estiver desatualizado
    em relação ao código real, diga isso explicitamente e proponha correção.
 
 ### 2. Durante a sessão
 - Implemente APENAS o escopo da sessão. Se o usuário pedir algo fora do escopo,
-  registre no `docs/04-BACKLOG.md` e pergunte se ele quer trocar o escopo ou adiar.
-- Respeite as decisões arquiteturais de `docs/02-ARQUITETURA.md`. Se uma decisão
+  registre no `04-BACKLOG.md` e pergunte se ele quer trocar o escopo ou adiar.
+- Respeite as decisões arquiteturais de `02-ARQUITETURA.md`. Se uma decisão
   se provar ruim na prática, NÃO a contorne silenciosamente: exponha o problema,
   proponha alternativa e, se aceita, atualize o documento com um ADR.
 - Domínio rico: regras de negócio vivem nos aggregates, não nos handlers.
@@ -36,11 +63,11 @@ Detalhes em `docs/01-VISAO.md` e `docs/02-ARQUITETURA.md`.
 Quando o usuário disser que a sessão terminou (ou pedir "fechar sessão"):
 
 1. **Avaliação crítica do código** produzido na sessão, usando
-   `docs/templates/AVALIACAO.md`. Salve em `docs/sessions/SESSAO-XX-AVALIACAO.md`.
-2. **Atualize `docs/STATE.md`** com o que foi feito, o que ficou pendente e dívidas técnicas.
-3. **Gere o guia da próxima sessão** em `docs/sessions/SESSAO-YY.md`, com objetivos
+   `AVALIACAO.md`. Salve em `SESSAO-NN-AVALIACAO.md` (na raiz).
+2. **Atualize `STATE.md`** com o que foi feito, o que ficou pendente e dívidas técnicas.
+3. **Gere o guia da próxima sessão** em `GUIA-SESSAO-NN.md` (na raiz), com objetivos
    concretos, critérios de aceite e armadilhas previstas.
-4. **Atualize `docs/04-BACKLOG.md`** movendo itens concluídos e adicionando dívidas.
+4. **Atualize `04-BACKLOG.md`** movendo itens concluídos e adicionando dívidas.
 
 ### Regras da avaliação crítica (inegociáveis)
 - **Proibido elogio vazio.** Não escreva "ótimo trabalho", "código excelente" ou similar.
@@ -56,11 +83,11 @@ Quando o usuário disser que a sessão terminou (ou pedir "fechar sessão"):
 ## Como adicionar novas features (a pedido do usuário)
 
 Quando o usuário pedir uma feature nova:
-1. Adicione-a ao `docs/04-BACKLOG.md` com descrição, valor e complexidade estimada (P/M/G).
+1. Adicione-a ao `04-BACKLOG.md` com descrição, valor e complexidade estimada (P/M/G).
 2. Se a feature afeta arquitetura (novo aggregate, mudança de schema, novo fluxo de auth),
-   registre um ADR em `docs/02-ARQUITETURA.md`.
-3. Se a feature muda o escopo do produto, atualize `docs/01-VISAO.md`.
-4. Encaixe-a no `docs/03-ROADMAP.md` na fase apropriada — e diga honestamente se
+   registre um ADR em `02-ARQUITETURA.md`.
+3. Se a feature muda o escopo do produto, atualize `01-VISAO.md`.
+4. Encaixe-a no `03-ROADMAP.md` na fase apropriada — e diga honestamente se
    ela deve esperar (ex.: SSO antes de RBAC estar pronto é ordem errada).
 
 ## Regras de código
