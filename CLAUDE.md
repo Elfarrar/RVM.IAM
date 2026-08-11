@@ -1,7 +1,24 @@
-# CLAUDE.md — Manual de Operação do Projeto Sentinel IAM
+# CLAUDE.md — Sentinel IAM ⛔ DESCONTINUADO
 
-> Este arquivo é lido pela instância CLI (Claude Code) no início de TODA sessão.
-> Ele define como trabalhar, como avaliar e como encerrar sessões. Siga-o rigorosamente.
+> # ⛔ PROJETO DESCONTINUADO
+>
+> **Encerrado — confirmado pelo Rafael em 10/08/2026.** Não desenvolver, não retomar sessão, não
+> provisionar ambiente, não abrir task. Se alguém pedir trabalho aqui, **confirmar antes** se a
+> decisão mudou.
+>
+> **Por quê:** o **ADR-007 descomissionou o RVM.AUTH** e todos os produtos RVM passaram a usar
+> **Identity in-app** (OpenIddict embutido) — foi isso que destravou o on-premise do GestorDeObras e
+> eliminou a dependência externa de autenticação. Sem consumidor interno, o IAM restaria como produto
+> de portfólio precisando justificar-se sozinho. Não se justificou.
+>
+> **O que fica:** o repositório e o código (5 projetos .NET, último commit em 02/08/2026) seguem aqui
+> como **referência histórica**. Nunca teve ambiente provisionado nem deploy.
+>
+> **O que NÃO fazer:** apagar o repositório ou o histórico sem pedido explícito. Descontinuado não é
+> o mesmo que deletado.
+>
+> As instruções abaixo são o manual de operação da época — mantidas para leitura do histórico,
+> **não para execução**.
 
 ## O que é este projeto
 
